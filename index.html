@@ -185,25 +185,25 @@
       <!-- KPIs Principais -->
       <div class="kpi-grid">
         <article class="kpi-card card">
-          <span class="kpi-label">Saldo em Conta</span>
+          <span class="kpi-label">💵 Saldo em Conta</span>
           <strong id="kpi-cash" class="kpi-value">R$ 0,00</strong>
           <span id="kpi-cash-note" class="kpi-note">Dinheiro disponível agora</span>
         </article>
 
         <article class="kpi-card card">
-          <span class="kpi-label">Reserva &amp; Investimentos</span>
+          <span class="kpi-label">📈 Reserva &amp; Investimentos</span>
           <strong id="kpi-invested" class="kpi-value text-success">R$ 0,00</strong>
           <span id="kpi-invested-note" class="kpi-note">Rendendo juros todo mês</span>
         </article>
 
         <article class="kpi-card card">
-          <span class="kpi-label">Dívidas</span>
+          <span class="kpi-label">💳 Dívidas</span>
           <strong id="kpi-debt" class="kpi-value">R$ 0,00</strong>
           <span id="kpi-debt-note" class="kpi-note">Sem dívidas no momento</span>
         </article>
 
         <article class="kpi-card card">
-          <span class="kpi-label">Bem-estar</span>
+          <span class="kpi-label">😊 Bem-estar</span>
           <strong id="kpi-wellbeing" class="kpi-value">80%</strong>
           <progress id="wellbeing-bar" max="100" value="80">80%</progress>
         </article>
@@ -213,7 +213,7 @@
       <div class="goal-banner card">
         <div class="goal-banner-info">
           <div>
-            <span class="goal-tag">Seu Objetivo</span>
+            <span class="goal-tag">🎯 Seu Objetivo</span>
             <h2 id="active-goal-name">Celular Novo</h2>
           </div>
           <div class="goal-numbers">
@@ -235,29 +235,39 @@
         </div>
       </div>
 
-      <!-- Grid Principal: Decisões + Gráficos -->
-      <div class="dashboard-grid">
-        <!-- Coluna Esquerda: Decisões do Mês -->
+      <!-- Navegação em Abas -->
+      <div class="sim-tabs" role="tablist" aria-label="Seções do simulador">
+        <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-decisions" id="tab-decisions" data-tab="decisions">💼 Decisões</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-shop" id="tab-shop" data-tab="shop">🛒 Lojinha</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-charts" id="tab-charts" data-tab="charts">📊 Gráficos &amp; Dicas</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-statement" id="tab-statement" data-tab="statement">📜 Extrato</button>
+      </div>
+
+      <!-- ABA 1: Decisões do Mês -->
+      <div id="panel-decisions" class="tab-panel" role="tabpanel" aria-labelledby="tab-decisions">
         <section class="card decisions-panel" aria-labelledby="decisions-title">
           <div class="panel-header">
-            <h2 id="decisions-title">Decisões deste mês</h2>
+            <h2 id="decisions-title">💼 Decisões deste mês</h2>
             <span id="month-preview-badge" class="badge badge-neutral">Previsão: +R$ 0,00</span>
           </div>
 
           <div class="fixed-summary">
             <div class="summary-pill">
-              <span>Renda base:</span>
+              <span>💰 Renda base:</span>
               <strong id="base-income-val" class="text-success">R$ 0,00</strong>
             </div>
             <div class="summary-pill">
-              <span>Gastos fixos:</span>
+              <span>🏠 Gastos fixos:</span>
               <strong id="fixed-expense-val" class="text-danger">R$ 0,00</strong>
             </div>
           </div>
 
           <form id="month-form" class="month-form">
             <div class="control-group">
-              <label for="work-choice">1. Trabalho e Renda Extra</label>
+              <div class="label-row">
+                <label for="work-choice">1. 💼 Trabalho e Renda Extra</label>
+                <span id="course-progress-badge" class="badge badge-accent" hidden>🎓 Curso: 0/3</span>
+              </div>
               <select id="work-choice" name="workChoice">
                 <!-- Preenchido via JS -->
               </select>
@@ -266,7 +276,7 @@
 
             <div class="control-group">
               <div class="label-row">
-                <label for="leisure-range">2. Gastos com Lazer e Saídas</label>
+                <label for="leisure-range">2. 🎮 Gastos com Lazer e Saídas</label>
                 <strong id="leisure-val-label">R$ 0,00</strong>
               </div>
               <input type="range" id="leisure-range" min="0" max="500" step="10" value="50">
@@ -279,7 +289,7 @@
 
             <div class="control-group">
               <div class="label-row">
-                <label for="extras-range">3. Lanches, Delivery e Compras</label>
+                <label for="extras-range">3. 🍔 Lanches, Delivery e Compras</label>
                 <strong id="extras-val-label">R$ 0,00</strong>
               </div>
               <input type="range" id="extras-range" min="0" max="500" step="10" value="40">
@@ -292,25 +302,25 @@
 
             <div class="control-group">
               <div class="label-row">
-                <label for="save-range">4. Quanto guardar / investir este mês?</label>
+                <label for="save-range">4. 🏦 Quanto guardar / investir este mês?</label>
                 <strong id="save-val-label">R$ 0,00</strong>
               </div>
               <input type="range" id="save-range" min="0" max="1000" step="10" value="30">
               <div class="invest-type-row">
                 <label class="radio-inline">
                   <input type="radio" name="investType" value="poupanca" checked>
-                  <span>Poupança (0,5% a.m.)</span>
+                  <span>🐷 Poupança (0,5% a.m.)</span>
                 </label>
                 <label class="radio-inline">
                   <input type="radio" name="investType" value="tesouro">
-                  <span>Tesouro / CDB (0,85% a.m.)</span>
+                  <span>📈 Tesouro / CDB (0,85% a.m.)</span>
                 </label>
               </div>
             </div>
 
             <div id="debt-repay-group" class="control-group" hidden>
               <div class="label-row">
-                <label for="repay-range">5. Pagar Dívidas este mês</label>
+                <label for="repay-range">5. 💳 Pagar Dívidas este mês</label>
                 <strong id="repay-val-label">R$ 0,00</strong>
               </div>
               <input type="range" id="repay-range" min="0" max="500" step="10" value="0">
@@ -330,26 +340,31 @@
             </button>
           </form>
         </section>
+      </div>
 
-        <!-- Coluna Direita: Gráficos + Dicas -->
-        <div class="visuals-column">
-          <section class="card shop-card" aria-labelledby="shop-title">
-            <div class="panel-header">
-              <h2 id="shop-title">🛒 Lojinha &amp; Experiências</h2>
-              <span class="badge badge-neutral">Usa o Saldo em Conta</span>
-            </div>
-            <p class="chart-subtitle">Compre itens para recuperar bem-estar ou melhorar sua renda e reduzir gastos fixos.</p>
-            <div id="shop-grid" class="shop-grid"></div>
-          </section>
+      <!-- ABA 2: Lojinha & Experiências -->
+      <div id="panel-shop" class="tab-panel" role="tabpanel" aria-labelledby="tab-shop" hidden>
+        <section class="card shop-card" aria-labelledby="shop-title">
+          <div class="panel-header">
+            <h2 id="shop-title">🛒 Lojinha &amp; Experiências</h2>
+            <span class="badge badge-neutral">💵 Usa o Saldo em Conta</span>
+          </div>
+          <p class="chart-subtitle">Compre itens para recuperar bem-estar ou melhorar sua renda e reduzir gastos fixos.</p>
+          <div id="shop-grid" class="shop-grid"></div>
+        </section>
+      </div>
 
+      <!-- ABA 3: Gráficos & Dicas -->
+      <div id="panel-charts" class="tab-panel" role="tabpanel" aria-labelledby="tab-charts" hidden>
+        <div class="charts-tab-grid">
           <section class="card chart-card" aria-labelledby="chart-evolution-title">
-            <h2 id="chart-evolution-title">Evolução do Patrimônio (Mês a Mês)</h2>
+            <h2 id="chart-evolution-title">📈 Evolução do Patrimônio (Mês a Mês)</h2>
             <p class="chart-subtitle">Acompanhe seu saldo total (conta + investimentos − dívidas)</p>
             <div id="evolution-chart" class="svg-chart-container" role="img" aria-label="Gráfico de evolução do patrimônio"></div>
           </section>
 
           <section class="card chart-card" aria-labelledby="chart-expenses-title">
-            <h2 id="chart-expenses-title">Para onde foi o seu dinheiro?</h2>
+            <h2 id="chart-expenses-title">💸 Para onde foi o seu dinheiro?</h2>
             <p class="chart-subtitle">Distribuição acumulada dos seus gastos e reservas</p>
             <div id="expenses-chart" class="expenses-bars"></div>
           </section>
@@ -363,33 +378,35 @@
         </div>
       </div>
 
-      <!-- Extrato Histórico -->
-      <section class="card statement-section" aria-labelledby="statement-title">
-        <div class="panel-header">
-          <h2 id="statement-title">Extrato Mês a Mês</h2>
-          <button type="button" id="btn-export-csv" class="btn btn-ghost btn-sm">Exportar CSV</button>
-        </div>
+      <!-- ABA 4: Extrato Histórico -->
+      <div id="panel-statement" class="tab-panel" role="tabpanel" aria-labelledby="tab-statement" hidden>
+        <section class="card statement-section" aria-labelledby="statement-title">
+          <div class="panel-header">
+            <h2 id="statement-title">📜 Extrato Mês a Mês</h2>
+            <button type="button" id="btn-export-csv" class="btn btn-ghost btn-sm">📥 Exportar CSV</button>
+          </div>
 
-        <div tabindex="0" role="region" aria-labelledby="statement-title" class="table-wrapper">
-          <table id="statement-table">
-            <caption class="visually-hidden">Histórico mensal de entradas, saídas, imprevistos e saldo final</caption>
-            <thead>
-              <tr>
-                <th>Mês</th>
-                <th>Entradas</th>
-                <th>Fixos</th>
-                <th>Lazer/Extras</th>
-                <th>Imprevisto</th>
-                <th>Guardado</th>
-                <th>Saldo Final</th>
-              </tr>
-            </thead>
-            <tbody id="statement-body">
-              <!-- Linhas inseridas via JS -->
-            </tbody>
-          </table>
-        </div>
-      </section>
+          <div tabindex="0" role="region" aria-labelledby="statement-title" class="table-wrapper">
+            <table id="statement-table">
+              <caption class="visually-hidden">Histórico mensal de entradas, saídas, imprevistos e saldo final</caption>
+              <thead>
+                <tr>
+                  <th>Mês</th>
+                  <th>Entradas</th>
+                  <th>Fixos</th>
+                  <th>Lazer/Extras</th>
+                  <th>Imprevisto</th>
+                  <th>Guardado</th>
+                  <th>Saldo Final</th>
+                </tr>
+              </thead>
+              <tbody id="statement-body">
+                <!-- Linhas inseridas via JS -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
     </section>
   </main>
 

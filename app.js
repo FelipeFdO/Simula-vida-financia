@@ -31,16 +31,17 @@
         { id: 'investor', name: 'Investidor Júnior', target: 3500, desc: 'Acumular R$ 3.500,00 investidos.' }
       ],
       workOptions: [
-        { id: 'normal', label: 'Rotina normal (apenas mesada)', incomeDelta: 0, wellbeingDelta: 3, minMonth: 1, hint: 'Mantém tempo livre para estudar e descansar.' },
-        { id: 'bico', label: 'Bicos no fim de semana (+R$ 90)', incomeDelta: 90, wellbeingDelta: -5, minMonth: 1, hint: 'Passear com cães ou ajudar vizinhos. Renda extra com um pouco de cansaço.' },
-        { id: 'doces', label: 'Vender doces / artesanato (+R$ 110 líq.)', incomeDelta: 110, wellbeingDelta: -6, minMonth: 1, hint: 'Exige organização na semana, mas dá bom retorno.' },
-        { id: 'aprendiz', label: 'Jovem Aprendiz (+R$ 280 líq.)', incomeDelta: 280, wellbeingDelta: -7, minMonth: 6, hint: 'Disponível a partir do Mês 6! Como você já trabalha, os pais reduzem parte da mesada.' }
+        { id: 'normal', label: '😊 Rotina normal (apenas mesada)', incomeDelta: 0, wellbeingDelta: 3, minMonth: 1, hint: 'Mantém tempo livre para estudar e descansar.' },
+        { id: 'bico', label: '🐕 Bicos no fim de semana (+R$ 90)', incomeDelta: 90, wellbeingDelta: -5, minMonth: 1, hint: 'Passear com cães ou ajudar vizinhos. Renda extra com um pouco de cansaço.' },
+        { id: 'doces', label: '🍬 Vender doces / artesanato (+R$ 110 líq.)', incomeDelta: 110, wellbeingDelta: -6, minMonth: 1, hint: 'Exige organização na semana, mas dá bom retorno.' },
+        { id: 'curso', label: '🎓 Curso de capacitação (-R$ 60)', incomeDelta: -60, wellbeingDelta: -2, minMonth: 1, hint: 'Complete 3 meses de curso para ganhar +R$ 80/mês permanentes na sua renda!' },
+        { id: 'aprendiz', label: '💼 Jovem Aprendiz (+R$ 280 líq.)', incomeDelta: 280, wellbeingDelta: -7, minMonth: 6, hint: 'Disponível a partir do Mês 6! Como você já trabalha, os pais reduzem parte da mesada.' }
       ],
       shopItems: [
-        { id: 'cinema', name: 'Cinema & Pipoca', price: 45, desc: 'Recupere +10% de bem-estar agora.', type: 'consumable', wellbeing: 10 },
-        { id: 'game', name: 'Jogo / Livro / Skin', price: 85, desc: 'Recupere +16% de bem-estar agora.', type: 'consumable', wellbeing: 16 },
-        { id: 'bike', name: 'Bicicleta Usada', price: 380, desc: 'Reduz seus gastos fixos em R$ 35/mês para sempre.', type: 'upgrade', fixedReduction: 35, wellbeing: 8 },
-        { id: 'sales_course', name: 'Oficina de Vendas', price: 180, desc: 'Aumenta seus bicos/vendas em +R$ 40/mês.', type: 'upgrade', incomeBoost: 40, wellbeing: 4 }
+        { id: 'cinema', name: '🍿 Cinema & Pipoca', price: 45, desc: 'Recupere +10% de bem-estar agora.', type: 'consumable', wellbeing: 10 },
+        { id: 'game', name: '🎮 Jogo / Livro / Skin', price: 85, desc: 'Recupere +16% de bem-estar agora.', type: 'consumable', wellbeing: 16 },
+        { id: 'bike', name: '🚲 Bicicleta Usada', price: 380, desc: 'Reduz seus gastos fixos em R$ 35/mês para sempre.', type: 'upgrade', fixedReduction: 35, wellbeing: 8 },
+        { id: 'sales_course', name: '📣 Oficina de Vendas', price: 180, desc: 'Aumenta seus bicos/vendas em +R$ 40/mês.', type: 'upgrade', incomeBoost: 40, wellbeing: 4 }
       ]
     },
     young_adult: {
@@ -66,15 +67,15 @@
         { id: 'investor_pro', name: 'Investidor Independente', target: 6000, desc: 'Acumular R$ 6.000,00 rendendo juros.' }
       ],
       workOptions: [
-        { id: 'normal', label: 'Jornada normal de trabalho', incomeDelta: 0, wellbeingDelta: 3, minMonth: 1, hint: 'Equilíbrio saudável entre trabalho e descanso.' },
-        { id: 'extra', label: 'Horas extras / Freelance (+R$ 300)', incomeDelta: 300, wellbeingDelta: -6, minMonth: 1, hint: 'Aumenta a renda do mês, mas reduz seu tempo livre.' },
-        { id: 'curso', label: 'Curso de qualificação (-R$ 150)', incomeDelta: -150, wellbeingDelta: -3, minMonth: 1, hint: 'Complete 3 meses de curso para ganhar um aumento permanente de +R$ 300/mês!' }
+        { id: 'normal', label: '😊 Jornada normal de trabalho', incomeDelta: 0, wellbeingDelta: 3, minMonth: 1, hint: 'Equilíbrio saudável entre trabalho e descanso.' },
+        { id: 'extra', label: '⏱️ Horas extras / Freelance (+R$ 300)', incomeDelta: 300, wellbeingDelta: -6, minMonth: 1, hint: 'Aumenta a renda do mês, mas reduz seu tempo livre.' },
+        { id: 'curso', label: '🎓 Curso de qualificação (-R$ 150)', incomeDelta: -150, wellbeingDelta: -3, minMonth: 1, hint: 'Complete 3 meses de curso para ganhar um aumento permanente de +R$ 300/mês!' }
       ],
       shopItems: [
-        { id: 'park', name: 'Passeio / Jantar Especial', price: 90, desc: 'Recupere +12% de bem-estar agora.', type: 'consumable', wellbeing: 12 },
-        { id: 'hobby', name: 'Show / Esporte / Hobby', price: 160, desc: 'Recupere +20% de bem-estar agora.', type: 'consumable', wellbeing: 20 },
-        { id: 'bike_adult', name: 'Bicicleta Elétrica / Passe', price: 650, desc: 'Reduz gastos fixos de transporte em R$ 90/mês.', type: 'upgrade', fixedReduction: 90, wellbeing: 8 },
-        { id: 'equip', name: 'Kit Home Office', price: 380, desc: 'Aumenta seus freelances/extras em +R$ 100/mês.', type: 'upgrade', incomeBoost: 100, wellbeing: 5 }
+        { id: 'park', name: '🍽️ Passeio / Jantar Especial', price: 90, desc: 'Recupere +12% de bem-estar agora.', type: 'consumable', wellbeing: 12 },
+        { id: 'hobby', name: '🎸 Show / Esporte / Hobby', price: 160, desc: 'Recupere +20% de bem-estar agora.', type: 'consumable', wellbeing: 20 },
+        { id: 'bike_adult', name: '⚡ Bicicleta Elétrica / Passe', price: 650, desc: 'Reduz gastos fixos de transporte em R$ 90/mês.', type: 'upgrade', fixedReduction: 90, wellbeing: 8 },
+        { id: 'equip', name: '💻 Kit Home Office', price: 380, desc: 'Aumenta seus freelances/extras em +R$ 100/mês.', type: 'upgrade', incomeBoost: 100, wellbeing: 5 }
       ]
     }
   };
@@ -494,7 +495,7 @@
   function populateWorkOptions() {
     const prevValue = workSelect.value;
     const options = state.profile.workOptions.filter(
-      (opt) => state.currentMonth >= opt.minMonth
+      (opt) => state.currentMonth >= opt.minMonth && !(opt.id === 'curso' && state.courseMonths >= 3)
     );
 
     workSelect.innerHTML = options
@@ -507,6 +508,21 @@
 
     const selected = options.find((o) => o.id === workSelect.value) || options[0];
     workHint.textContent = selected ? selected.hint : '';
+
+    const courseBadge = document.getElementById('course-progress-badge');
+    if (courseBadge) {
+      if (state.courseMonths >= 3) {
+        courseBadge.hidden = false;
+        courseBadge.className = 'badge badge-success';
+        courseBadge.textContent = '🎓 Qualificado!';
+      } else if (state.courseMonths > 0 || workSelect.value === 'curso') {
+        courseBadge.hidden = false;
+        courseBadge.className = 'badge badge-accent';
+        courseBadge.textContent = `🎓 Curso: ${state.courseMonths}/3`;
+      } else {
+        courseBadge.hidden = true;
+      }
+    }
   }
 
   function getSelectedWorkOption() {
@@ -975,11 +991,11 @@
     const investType = monthForm.querySelector('input[name="investType"]:checked').value;
     const monthlyRate = investType === 'tesouro' ? 0.0085 : 0.005;
 
-    // 1. Curso de qualificação (Jovem Adulto) e inflação anual
-    if (work.id === 'curso') {
+    // 1. Curso de qualificação e inflação anual
+    if (work.id === 'curso' && state.courseMonths < 3) {
       state.courseMonths += 1;
       if (state.courseMonths === 3) {
-        state.baseIncome += 300;
+        state.baseIncome += state.profileKey === 'teen' ? 80 : 300;
       }
     }
 
@@ -1067,6 +1083,21 @@
     setupScreen.hidden = false;
   }
 
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      const active = btn.dataset.tab === tabName;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      panel.hidden = panel.id !== `panel-${tabName}`;
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
   // Event Listeners
   setupForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -1077,6 +1108,7 @@
       formData.get('profile'),
       formData.get('goalId')
     );
+    switchTab('decisions');
   });
 
   [workSelect, leisureRange, extrasRange, saveRange, repayRange].forEach((el) => {
