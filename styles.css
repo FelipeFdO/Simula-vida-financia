@@ -978,6 +978,19 @@ dialog::backdrop {
   font-size: 1.1rem;
 }
 
+.summary-chart-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.summary-chart-box .svg-chart-container {
+  min-height: 150px;
+}
+
 /* Envio para Planilha do Professor */
 .teacher-submit-box {
   background: #f8fafc;

@@ -679,8 +679,7 @@
     }
   }
 
-  function renderEvolutionChart() {
-    const container = document.getElementById('evolution-chart');
+  function buildEvolutionChartSvg() {
     const data = state.history.map((h) => h.netWorth);
     const width = 520;
     const height = 190;
@@ -713,7 +712,7 @@
       )
       .join('');
 
-    container.innerHTML = `
+    return `
       <svg viewBox="0 0 ${width} ${height}" aria-hidden="true">
         <line x1="${padLeft}" y1="${zeroY}" x2="${width - padRight}" y2="${zeroY}" stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1" />
         <polygon points="${areaPoints}" fill="rgba(37, 99, 235, 0.12)" />
@@ -725,6 +724,10 @@
         <text x="${width - padRight}" y="${height - 4}" text-anchor="end" font-size="11" fill="#475569">Mês ${state.history.length - 1}</text>
       </svg>
     `;
+  }
+
+  function renderEvolutionChart() {
+    document.getElementById('evolution-chart').innerHTML = buildEvolutionChartSvg();
   }
 
   function renderExpensesChart() {
@@ -964,6 +967,10 @@
         </div>
       </div>
       <p>Você guardou <strong>${saveRate}%</strong> de tudo o que ganhou e terminou com <strong>${state.wellbeing}%</strong> de bem-estar.</p>
+      <div class="summary-chart-box">
+        <strong>📈 Evolução do seu patrimônio</strong>
+        <div class="svg-chart-container">${buildEvolutionChartSvg()}</div>
+      </div>
     `;
 
     summaryDialog.addEventListener(
