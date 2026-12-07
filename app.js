@@ -290,7 +290,7 @@
     };
   }
 
-  function buildAvatarSvg(cfg) {
+  function buildAvatarSvg(cfg, life = null) {
     let hairSvg = '';
     if (cfg.hair === 'short') {
       hairSvg = `<path d="M32 48 C32 22, 88 22, 88 48 C80 34, 40 34, 32 48 Z" fill="${cfg.hairColor}" />`;
@@ -333,10 +333,40 @@
       `;
     }
 
+    // Expressão facial e detalhes evolutivos
+    let mouthSvg = `<path d="M50 65 Q60 73 70 65" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />`;
+    let extraFaceSvg = '';
+    let chestBadgeSvg = '';
+
+    if (life) {
+      if (life.debt > 0 || life.wellbeing < 45) {
+        // Preocupado + gotinha de suor
+        mouthSvg = `<path d="M50 70 Q60 63 70 70" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />`;
+        extraFaceSvg = `<path d="M78 38 C78 38, 83 45, 80 48 C77 50, 75 47, 78 38 Z" fill="#38bdf8" />`;
+      } else if (life.wellbeing >= 75 && life.debt === 0) {
+        // Sorriso aberto feliz
+        mouthSvg = `<path d="M49 64 Q60 76 71 64 Z" fill="#ffffff" stroke="#0f172a" stroke-width="2.2" stroke-linejoin="round" />`;
+      }
+
+      if (life.achievedGoals.length > 0) {
+        // Medalha dourada na camisa
+        chestBadgeSvg += `<circle cx="60" cy="105" r="7" fill="#facc15" stroke="#a16207" stroke-width="1.5" />`;
+      }
+      if (life.courseMonths >= 3) {
+        // Estrela de qualificação
+        chestBadgeSvg += `<circle cx="44" cy="107" r="4.5" fill="#a855f7" stroke="#ffffff" stroke-width="1" />`;
+      }
+      if (life.purchasedUpgrades.includes('bike') || life.purchasedUpgrades.includes('bike_adult')) {
+        // Broche verde de mobilidade
+        chestBadgeSvg += `<circle cx="76" cy="107" r="4.5" fill="#22c55e" stroke="#ffffff" stroke-width="1" />`;
+      }
+    }
+
     return `
       <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
         <!-- Corpo / Camisa -->
         <path d="M20 120 C20 82, 100 82, 100 120 Z" fill="${cfg.shirt}" />
+        ${chestBadgeSvg}
         <!-- Pescoço -->
         <rect x="52" y="74" width="16" height="24" rx="4" fill="${cfg.skin}" />
         <!-- Rosto -->
@@ -346,8 +376,9 @@
         <!-- Olhos -->
         <circle cx="49" cy="54" r="3" fill="#0f172a" />
         <circle cx="71" cy="54" r="3" fill="#0f172a" />
-        <!-- Sorriso -->
-        <path d="M50 65 Q60 73 70 65" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round" />
+        ${extraFaceSvg}
+        <!-- Boca -->
+        ${mouthSvg}
         <!-- Acessório -->
         ${accessorySvg}
       </svg>
@@ -857,10 +888,51 @@
       .join('');
   }
 
+  function renderLiveAvatar() {
+    if (!state) return;
+    const svg = buildAvatarSvg(getAvatarConfig(), state);
+    headerAvatar.innerHTML = svg;
+
+    const liveEl = document.getElementById('live-avatar');
+    const moodBadge = document.getElementById('avatar-mood-badge');
+    const speechEl = document.getElementById('avatar-speech-text');
+    if (!liveEl || !moodBadge || !speechEl) return;
+
+    liveEl.innerHTML = svg;
+    liveEl.className = 'live-avatar';
+
+    if (state.debt > 0) {
+      liveEl.classList.add('mood-danger');
+      moodBadge.className = 'badge badge-danger';
+      moodBadge.textContent = '😰 Preocupado com dívidas';
+      speechEl.textContent = `Estou com ${fmt(state.debt)} em dívidas! Precisamos quitar isso logo antes que os juros cresçam.`;
+    } else if (state.wellbeing < 45) {
+      liveEl.classList.add('mood-danger');
+      moodBadge.className = 'badge badge-warning';
+      moodBadge.textContent = '😓 Cansado / Estressado';
+      speechEl.textContent = 'Meu bem-estar está baixo! Que tal reservar um lazer ou passar na Lojinha?';
+    } else if (state.achievedGoals.length > 0 && state.wellbeing >= 75) {
+      liveEl.classList.add('mood-great');
+      moodBadge.className = 'badge badge-success';
+      moodBadge.textContent = `🏆 Conquista desbloqueada!`;
+      speechEl.textContent = `Já conquistei ${state.achievedGoals.length} objetivo(s) e ganhei medalha na camisa!`;
+    } else if (state.wellbeing >= 75) {
+      liveEl.classList.add('mood-great');
+      moodBadge.className = 'badge badge-success';
+      moodBadge.textContent = '😄 Super motivado';
+      speechEl.textContent = 'Contas em dia e bem-estar lá em cima! Continuando assim vamos longe.';
+    } else {
+      moodBadge.className = 'badge badge-primary';
+      moodBadge.textContent = '🙂 Em equilíbrio';
+      speechEl.textContent = 'Seguindo firme mês a mês. Bora ver como melhorar nossos ganhos e reservas!';
+    }
+  }
+
   function renderAll() {
     populateWorkOptions();
     renderKPIs();
     updatePreview();
+    renderLiveAvatar();
     renderShop();
     renderEvolutionChart();
     renderExpensesChart();
