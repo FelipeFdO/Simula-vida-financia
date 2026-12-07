@@ -221,9 +221,17 @@
           </div>
         </div>
         <progress id="active-goal-bar" max="1800" value="100">100</progress>
+        <div id="achieved-trophies" class="achieved-trophies" hidden></div>
         <div id="goal-achieved-row" class="goal-achieved-row" hidden>
           <span class="text-success">🎉 Você já tem saldo na reserva para conquistar este objetivo!</span>
           <button type="button" id="btn-buy-goal" class="btn btn-success btn-sm">Conquistar Objetivo</button>
+        </div>
+        <div id="next-goal-picker" class="next-goal-picker" hidden>
+          <label for="next-goal-select"><strong>🏆 Escolha seu próximo desafio:</strong></label>
+          <div class="submit-row">
+            <select id="next-goal-select"></select>
+            <button type="button" id="btn-set-next-goal" class="btn btn-primary btn-sm">Definir Novo Objetivo</button>
+          </div>
         </div>
       </div>
 
@@ -325,6 +333,15 @@
 
         <!-- Coluna Direita: Gráficos + Dicas -->
         <div class="visuals-column">
+          <section class="card shop-card" aria-labelledby="shop-title">
+            <div class="panel-header">
+              <h2 id="shop-title">🛒 Lojinha &amp; Experiências</h2>
+              <span class="badge badge-neutral">Usa o Saldo em Conta</span>
+            </div>
+            <p class="chart-subtitle">Compre itens para recuperar bem-estar ou melhorar sua renda e reduzir gastos fixos.</p>
+            <div id="shop-grid" class="shop-grid"></div>
+          </section>
+
           <section class="card chart-card" aria-labelledby="chart-evolution-title">
             <h2 id="chart-evolution-title">Evolução do Patrimônio (Mês a Mês)</h2>
             <p class="chart-subtitle">Acompanhe seu saldo total (conta + investimentos − dívidas)</p>

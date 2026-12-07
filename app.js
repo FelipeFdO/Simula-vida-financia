@@ -9,51 +9,72 @@
   const PROFILES = {
     teen: {
       label: 'Adolescente / Jovem',
-      startCash: 150,
-      startInvested: 100,
-      baseIncome: 200,
-      fixedExpense: 90,
+      startCash: 120,
+      startInvested: 80,
+      baseIncome: 150,
+      fixedExpense: 100,
       leisureMax: 300,
       leisureDefault: 60,
       extrasMax: 250,
       extrasDefault: 40,
       saveMax: 500,
-      saveDefault: 40,
+      saveDefault: 30,
       step: 10,
       goals: [
         { id: 'phone', name: 'Celular Novo', target: 1800, desc: 'Juntar R$ 1.800,00 para trocar de aparelho à vista.' },
         { id: 'course', name: 'Curso de Inglês / Programação', target: 1200, desc: 'Investir R$ 1.200,00 no seu futuro.' },
         { id: 'reserve', name: 'Reserva de Emergência', target: 1000, desc: 'Ter R$ 1.000,00 guardados para qualquer imprevisto.' }
       ],
+      extraGoals: [
+        { id: 'pc', name: 'Notebook / PC para Estudos', target: 2500, desc: 'Alcançar R$ 2.500,00 para comprar um computador.' },
+        { id: 'trip', name: 'Viagem de Formatura', target: 2000, desc: 'Guardar R$ 2.000,00 para viajar com a turma.' },
+        { id: 'investor', name: 'Investidor Júnior', target: 3500, desc: 'Acumular R$ 3.500,00 investidos.' }
+      ],
       workOptions: [
-        { id: 'normal', label: 'Rotina normal (apenas mesada)', incomeDelta: 0, wellbeingDelta: 2, minMonth: 1, hint: 'Mantém tempo livre para estudar e descansar.' },
-        { id: 'bico', label: 'Bicos no fim de semana (+R$ 120)', incomeDelta: 120, wellbeingDelta: -4, minMonth: 1, hint: 'Passear com cães ou ajudar vizinhos. Renda extra com um pouco de cansaço.' },
-        { id: 'doces', label: 'Vender doces / artesanato (+R$ 130 líq.)', incomeDelta: 130, wellbeingDelta: -5, minMonth: 1, hint: 'Exige organização na semana, mas dá bom retorno.' },
-        { id: 'aprendiz', label: 'Jovem Aprendiz (+R$ 450)', incomeDelta: 450, wellbeingDelta: -6, minMonth: 4, hint: 'Disponível a partir do Mês 4! Ótima renda fixa.' }
+        { id: 'normal', label: 'Rotina normal (apenas mesada)', incomeDelta: 0, wellbeingDelta: 3, minMonth: 1, hint: 'Mantém tempo livre para estudar e descansar.' },
+        { id: 'bico', label: 'Bicos no fim de semana (+R$ 90)', incomeDelta: 90, wellbeingDelta: -5, minMonth: 1, hint: 'Passear com cães ou ajudar vizinhos. Renda extra com um pouco de cansaço.' },
+        { id: 'doces', label: 'Vender doces / artesanato (+R$ 110 líq.)', incomeDelta: 110, wellbeingDelta: -6, minMonth: 1, hint: 'Exige organização na semana, mas dá bom retorno.' },
+        { id: 'aprendiz', label: 'Jovem Aprendiz (+R$ 280 líq.)', incomeDelta: 280, wellbeingDelta: -7, minMonth: 6, hint: 'Disponível a partir do Mês 6! Como você já trabalha, os pais reduzem parte da mesada.' }
+      ],
+      shopItems: [
+        { id: 'cinema', name: 'Cinema & Pipoca', price: 45, desc: 'Recupere +10% de bem-estar agora.', type: 'consumable', wellbeing: 10 },
+        { id: 'game', name: 'Jogo / Livro / Skin', price: 85, desc: 'Recupere +16% de bem-estar agora.', type: 'consumable', wellbeing: 16 },
+        { id: 'bike', name: 'Bicicleta Usada', price: 380, desc: 'Reduz seus gastos fixos em R$ 35/mês para sempre.', type: 'upgrade', fixedReduction: 35, wellbeing: 8 },
+        { id: 'sales_course', name: 'Oficina de Vendas', price: 180, desc: 'Aumenta seus bicos/vendas em +R$ 40/mês.', type: 'upgrade', incomeBoost: 40, wellbeing: 4 }
       ]
     },
     young_adult: {
       label: 'Jovem Adulto (1º Emprego)',
-      startCash: 400,
-      startInvested: 300,
+      startCash: 350,
+      startInvested: 250,
       baseIncome: 1650,
-      fixedExpense: 1150,
+      fixedExpense: 1220,
       leisureMax: 600,
       leisureDefault: 160,
       extrasMax: 500,
       extrasDefault: 120,
       saveMax: 1200,
-      saveDefault: 160,
+      saveDefault: 140,
       step: 20,
       goals: [
         { id: 'reserve', name: 'Reserva de Emergência', target: 3000, desc: 'Garantir R$ 3.000,00 para cobrir imprevistos sem dívidas.' },
         { id: 'notebook', name: 'Notebook para Trabalho/Estudos', target: 2800, desc: 'Comprar um notebook de R$ 2.800,00 à vista.' },
         { id: 'moto', name: 'Entrada de Moto / Viagem', target: 4000, desc: 'Alcançar R$ 4.000,00 para um grande plano pessoal.' }
       ],
+      extraGoals: [
+        { id: 'college', name: 'Curso Técnico / Faculdade', target: 2400, desc: 'Guardar R$ 2.400,00 para investir na carreira.' },
+        { id: 'investor_pro', name: 'Investidor Independente', target: 6000, desc: 'Acumular R$ 6.000,00 rendendo juros.' }
+      ],
       workOptions: [
-        { id: 'normal', label: 'Jornada normal de trabalho', incomeDelta: 0, wellbeingDelta: 2, minMonth: 1, hint: 'Equilíbrio saudável entre trabalho e descanso.' },
-        { id: 'extra', label: 'Horas extras / Freelance (+R$ 320)', incomeDelta: 320, wellbeingDelta: -6, minMonth: 1, hint: 'Aumenta a renda do mês, mas reduz seu tempo livre.' },
+        { id: 'normal', label: 'Jornada normal de trabalho', incomeDelta: 0, wellbeingDelta: 3, minMonth: 1, hint: 'Equilíbrio saudável entre trabalho e descanso.' },
+        { id: 'extra', label: 'Horas extras / Freelance (+R$ 300)', incomeDelta: 300, wellbeingDelta: -6, minMonth: 1, hint: 'Aumenta a renda do mês, mas reduz seu tempo livre.' },
         { id: 'curso', label: 'Curso de qualificação (-R$ 150)', incomeDelta: -150, wellbeingDelta: -3, minMonth: 1, hint: 'Complete 3 meses de curso para ganhar um aumento permanente de +R$ 300/mês!' }
+      ],
+      shopItems: [
+        { id: 'park', name: 'Passeio / Jantar Especial', price: 90, desc: 'Recupere +12% de bem-estar agora.', type: 'consumable', wellbeing: 12 },
+        { id: 'hobby', name: 'Show / Esporte / Hobby', price: 160, desc: 'Recupere +20% de bem-estar agora.', type: 'consumable', wellbeing: 20 },
+        { id: 'bike_adult', name: 'Bicicleta Elétrica / Passe', price: 650, desc: 'Reduz gastos fixos de transporte em R$ 90/mês.', type: 'upgrade', fixedReduction: 90, wellbeing: 8 },
+        { id: 'equip', name: 'Kit Home Office', price: 380, desc: 'Aumenta seus freelances/extras em +R$ 100/mês.', type: 'upgrade', incomeBoost: 100, wellbeing: 5 }
       ]
     }
   };
@@ -61,65 +82,105 @@
   const EVENTS_BY_PROFILE = {
     teen: [
       {
+        id: 'tela_celular',
         title: 'Tela do celular trincou!',
         desc: 'Você deixou o celular cair na saída da escola e precisa decidir o que fazer.',
         badge: 'Imprevisto',
         badgeClass: 'badge-warning',
         choices: [
-          { label: 'Consertar à vista (-R$ 200)', cashDelta: -200, debtDelta: 0, wellbeingDelta: 0 },
-          { label: 'Parcelar fiado (+R$ 230 de dívida)', cashDelta: 0, debtDelta: 230, wellbeingDelta: -2 }
+          { label: 'Consertar à vista (-R$ 190)', cashDelta: -190, debtDelta: 0, wellbeingDelta: 0 },
+          { label: 'Parcelar fiado (+R$ 220 de dívida)', cashDelta: 0, debtDelta: 220, wellbeingDelta: -2 }
         ]
       },
       {
+        id: 'passeio_turma',
         title: 'Passeio / Show com a turma',
         desc: 'Seus amigos chamaram você para um passeio muito legal neste fim de semana.',
         badge: 'Escolha Social',
         badgeClass: 'badge-primary',
         choices: [
-          { label: 'Ir e aproveitar (-R$ 110, Bem-estar +10%)', cashDelta: -110, debtDelta: 0, wellbeingDelta: 10 },
+          { label: 'Ir e aproveitar (-R$ 110, Bem-estar +12%)', cashDelta: -110, debtDelta: 0, wellbeingDelta: 12 },
           { label: 'Ficar em casa e economizar (R$ 0)', cashDelta: 0, debtDelta: 0, wellbeingDelta: -4 }
         ]
       },
       {
+        id: 'aniversario',
+        maxPerYear: 1,
         title: 'Aniversário chegando!',
         desc: 'Seus familiares resolveram te dar um dinheiro de presente para ajudar nos seus planos.',
         badge: 'Boa Notícia',
         badgeClass: 'badge-success',
         choices: [
-          { label: 'Receber +R$ 150,00', cashDelta: 150, debtDelta: 0, wellbeingDelta: 6 }
+          { label: 'Receber +R$ 140,00', cashDelta: 140, debtDelta: 0, wellbeingDelta: 8 }
         ]
       },
       {
+        id: 'tenis_rasgou',
         title: 'Tênis rasgou no meio da semana',
         desc: 'Não dá para ir à escola assim. Você precisou comprar um tênis simples.',
         badge: 'Gasto Inesperado',
         badgeClass: 'badge-danger',
         choices: [
-          { label: 'Comprar à vista (-R$ 140)', cashDelta: -140, debtDelta: 0, wellbeingDelta: 0 }
+          { label: 'Comprar à vista (-R$ 150)', cashDelta: -150, debtDelta: 0, wellbeingDelta: 0 }
         ]
       },
       {
+        id: 'desapego',
         title: 'Desapego que deu certo!',
         desc: 'Você vendeu jogos e roupas que não usava mais em um brechó online.',
         badge: 'Renda Extra',
         badgeClass: 'badge-success',
         choices: [
-          { label: 'Receber +R$ 90,00', cashDelta: 90, debtDelta: 0, wellbeingDelta: 3 }
+          { label: 'Receber +R$ 85,00', cashDelta: 85, debtDelta: 0, wellbeingDelta: 4 }
+        ]
+      },
+      {
+        id: 'material_escolar',
+        title: 'Trabalho em grupo & Materiais',
+        desc: 'A feira de ciências exigiu cartolina, materiais e impressão.',
+        badge: 'Gasto Escolar',
+        badgeClass: 'badge-warning',
+        choices: [
+          { label: 'Pagar materiais (-R$ 65)', cashDelta: -65, debtDelta: 0, wellbeingDelta: 2 }
+        ]
+      },
+      {
+        id: 'fone_quebrou',
+        title: 'Fone de ouvido parou de funcionar',
+        desc: 'Um lado do fone queimou bem na semana de provas.',
+        badge: 'Imprevisto',
+        badgeClass: 'badge-warning',
+        choices: [
+          { label: 'Comprar um novo (-R$ 75)', cashDelta: -75, debtDelta: 0, wellbeingDelta: 3 },
+          { label: 'Ficar sem fone por enquanto (R$ 0)', cashDelta: 0, debtDelta: 0, wellbeingDelta: -5 }
+        ]
+      },
+      {
+        id: 'presente_amigo',
+        title: 'Festa de aniversário de um amigo',
+        desc: 'Seu melhor amigo vai fazer festa e você quer levar uma lembrancinha.',
+        badge: 'Escolha Social',
+        badgeClass: 'badge-primary',
+        choices: [
+          { label: 'Comprar presente e ir (-R$ 80, Bem-estar +8%)', cashDelta: -80, debtDelta: 0, wellbeingDelta: 8 },
+          { label: 'Só mandar parabéns e economizar (R$ 0)', cashDelta: 0, debtDelta: 0, wellbeingDelta: -4 }
         ]
       }
     ],
     young_adult: [
       {
+        id: 'conta_luz',
         title: 'Conta de luz e água veio mais alta',
         desc: 'Com o calor e mudanças na tarifa, as contas da casa subiram neste mês.',
         badge: 'Imprevisto',
         badgeClass: 'badge-warning',
         choices: [
-          { label: 'Pagar diferença à vista (-R$ 180)', cashDelta: -180, debtDelta: 0, wellbeingDelta: -2 },
-          { label: 'Deixar atrasar (+R$ 200 de dívida)', cashDelta: 0, debtDelta: 200, wellbeingDelta: -4 }
+          { label: 'Pagar diferença à vista (-R$ 190)', cashDelta: -190, debtDelta: 0, wellbeingDelta: -2 },
+          { label: 'Deixar atrasar (+R$ 220 de dívida)', cashDelta: 0, debtDelta: 220, wellbeingDelta: -4 }
         ]
       },
       {
+        id: 'reparo_transporte',
         title: 'Problema no transporte / bicicleta',
         desc: 'Você precisou fazer um reparo urgente para continuar indo trabalhar.',
         badge: 'Gasto Inesperado',
@@ -129,31 +190,56 @@
         ]
       },
       {
+        id: 'viagem_feriado',
         title: 'Viagem curta no feriado',
         desc: 'Seus amigos organizaram um bate-volta no feriado prolongado.',
         badge: 'Escolha Social',
         badgeClass: 'badge-primary',
         choices: [
-          { label: 'Ir viajar (-R$ 280, Bem-estar +12%)', cashDelta: -280, debtDelta: 0, wellbeingDelta: 12 },
+          { label: 'Ir viajar (-R$ 280, Bem-estar +14%)', cashDelta: -280, debtDelta: 0, wellbeingDelta: 14 },
           { label: 'Recusar e focar nas metas (R$ 0)', cashDelta: 0, debtDelta: 0, wellbeingDelta: -4 }
         ]
       },
       {
+        id: 'bonus_trabalho',
+        maxPerYear: 1,
         title: 'Bônus por bom desempenho!',
         desc: 'Seu chefe reconheceu sua dedicação nas entregas do mês.',
         badge: 'Boa Notícia',
         badgeClass: 'badge-success',
         choices: [
-          { label: 'Receber bônus (+R$ 300)', cashDelta: 300, debtDelta: 0, wellbeingDelta: 6 }
+          { label: 'Receber bônus (+R$ 280)', cashDelta: 280, debtDelta: 0, wellbeingDelta: 8 }
         ]
       },
       {
+        id: 'farmacia',
         title: 'Consulta médica / Remédios',
         desc: 'Uma gripe forte exigiu consulta e medicamentos fora do orçamento.',
         badge: 'Saúde',
         badgeClass: 'badge-danger',
         choices: [
           { label: 'Pagar farmácia (-R$ 190)', cashDelta: -190, debtDelta: 0, wellbeingDelta: -4 }
+        ]
+      },
+      {
+        id: 'eletro_quebrou',
+        title: 'Geladeira / Fogão precisou de técnico',
+        desc: 'Um problema doméstico inesperado exigiu visita de manutenção.',
+        badge: 'Imprevisto',
+        badgeClass: 'badge-warning',
+        choices: [
+          { label: 'Pagar conserto (-R$ 240)', cashDelta: -240, debtDelta: 0, wellbeingDelta: -2 }
+        ]
+      },
+      {
+        id: 'freela_surpresa',
+        title: 'Indicação de trabalho extra!',
+        desc: 'Um conhecido te indicou para um serviço rápido no fim de semana.',
+        badge: 'Renda Extra',
+        badgeClass: 'badge-success',
+        choices: [
+          { label: 'Fazer o serviço (+R$ 220, Bem-estar -4%)', cashDelta: 220, debtDelta: 0, wellbeingDelta: -4 },
+          { label: 'Descansar no fim de semana (R$ 0, Bem-estar +4%)', cashDelta: 0, debtDelta: 0, wellbeingDelta: 4 }
         ]
       }
     ]
@@ -338,8 +424,13 @@
       debt: 0,
       wellbeing: 80,
       goal: { ...goal, achieved: false },
+      achievedGoals: [],
+      purchasedUpgrades: [],
+      incomeBoost: 0,
       courseMonths: 0,
       monthsSinceEvent: 0,
+      recentEventIds: [],
+      yearlyEventCounts: {},
       totals: {
         income: 0,
         fixed: 0,
@@ -519,6 +610,32 @@
     const achievedRow = document.getElementById('goal-achieved-row');
     achievedRow.hidden = !( !state.goal.achieved && state.invested >= state.goal.target );
 
+    const trophiesEl = document.getElementById('achieved-trophies');
+    if (state.achievedGoals.length > 0) {
+      trophiesEl.hidden = false;
+      trophiesEl.innerHTML = state.achievedGoals
+        .map((g) => `<span class="badge badge-success">🏆 ${g}</span>`)
+        .join('');
+    } else {
+      trophiesEl.hidden = true;
+    }
+
+    const nextGoalPicker = document.getElementById('next-goal-picker');
+    const allProfileGoals = [...state.profile.goals, ...state.profile.extraGoals];
+    const remainingGoals = allProfileGoals.filter(
+      (g) => !state.achievedGoals.includes(g.name) && g.id !== state.goal.id
+    );
+
+    if (state.goal.achieved && remainingGoals.length > 0 && !state.finished) {
+      nextGoalPicker.hidden = false;
+      const select = document.getElementById('next-goal-select');
+      select.innerHTML = remainingGoals
+        .map((g) => `<option value="${g.id}">${g.name} (${fmt(g.target)})</option>`)
+        .join('');
+    } else {
+      nextGoalPicker.hidden = true;
+    }
+
     // Valores base
     document.getElementById('base-income-val').textContent = fmt(state.baseIncome);
     document.getElementById('fixed-expense-val').textContent = fmt(state.fixedExpense);
@@ -689,10 +806,40 @@
       '<tr><td colspan="7">Nenhum mês simulado ainda.</td></tr>';
   }
 
+  function renderShop() {
+    const grid = document.getElementById('shop-grid');
+    if (!grid || !state) return;
+
+    grid.innerHTML = state.profile.shopItems
+      .map((item) => {
+        const alreadyOwned =
+          item.type === 'upgrade' && state.purchasedUpgrades.includes(item.id);
+        const canAfford = state.cash >= item.price && !state.finished && !alreadyOwned;
+        return `
+          <article class="shop-item">
+            <div>
+              <div class="shop-item-top">
+                <h3>${item.name}</h3>
+                <span class="badge ${alreadyOwned ? 'badge-success' : 'badge-primary'}">
+                  ${alreadyOwned ? 'Comprado' : fmt(item.price)}
+                </span>
+              </div>
+              <p>${item.desc}</p>
+            </div>
+            <button type="button" class="btn btn-sm ${canAfford ? 'btn-primary' : 'btn-ghost'}" data-shop-id="${item.id}" ${canAfford ? '' : 'disabled'}>
+              ${alreadyOwned ? 'Ativo ✓' : state.cash < item.price ? 'Saldo insuficiente' : 'Comprar'}
+            </button>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
   function renderAll() {
     populateWorkOptions();
     renderKPIs();
     updatePreview();
+    renderShop();
     renderEvolutionChart();
     renderExpensesChart();
     renderTips();
@@ -712,8 +859,29 @@
       }
 
       state.monthsSinceEvent = 0;
-      const pool = EVENTS_BY_PROFILE[state.profileKey];
-      const event = pool[Math.floor(Math.random() * pool.length)];
+      const currentYear = Math.floor((state.currentMonth - 1) / 12) + 1;
+      const allEvents = EVENTS_BY_PROFILE[state.profileKey];
+
+      let candidates = allEvents.filter((ev) => {
+        if (state.recentEventIds.includes(ev.id)) return false;
+        if (ev.maxPerYear) {
+          const key = `${ev.id}_y${currentYear}`;
+          if ((state.yearlyEventCounts[key] || 0) >= ev.maxPerYear) return false;
+        }
+        return true;
+      });
+
+      if (candidates.length === 0) {
+        candidates = allEvents.filter((ev) => !ev.maxPerYear);
+      }
+
+      const event = candidates[Math.floor(Math.random() * candidates.length)];
+      state.recentEventIds.push(event.id);
+      if (state.recentEventIds.length > 4) state.recentEventIds.shift();
+      if (event.maxPerYear) {
+        const key = `${event.id}_y${currentYear}`;
+        state.yearlyEventCounts[key] = (state.yearlyEventCounts[key] || 0) + 1;
+      }
 
       document.getElementById('event-badge').textContent = event.badge;
       document.getElementById('event-badge').className = `badge ${event.badgeClass}`;
@@ -807,7 +975,7 @@
     const investType = monthForm.querySelector('input[name="investType"]:checked').value;
     const monthlyRate = investType === 'tesouro' ? 0.0085 : 0.005;
 
-    // 1. Curso de qualificação (Jovem Adulto)
+    // 1. Curso de qualificação (Jovem Adulto) e inflação anual
     if (work.id === 'curso') {
       state.courseMonths += 1;
       if (state.courseMonths === 3) {
@@ -815,8 +983,13 @@
       }
     }
 
+    if (state.currentMonth === 13 || state.currentMonth === 25) {
+      state.fixedExpense = Math.round(state.fixedExpense * 1.06);
+    }
+
     // 2. Fluxo base do mês
-    const income = state.baseIncome + Math.max(0, work.incomeDelta);
+    const extraWorkBonus = work.incomeDelta > 0 ? state.incomeBoost : 0;
+    const income = state.baseIncome + Math.max(0, work.incomeDelta + extraWorkBonus);
     const workCost = work.incomeDelta < 0 ? Math.abs(work.incomeDelta) : 0;
     const fixed = state.fixedExpense + workCost;
     const leisureExtras = leisure + extras;
@@ -828,7 +1001,8 @@
     // 3. Bem-estar
     let wbDelta = work.wellbeingDelta;
     if (leisure === 0) wbDelta -= 5;
-    else if (leisure >= state.profile.leisureDefault) wbDelta += 3;
+    else if (leisure >= state.profile.leisureMax * 0.6) wbDelta += 8;
+    else if (leisure >= state.profile.leisureDefault) wbDelta += 5;
     state.wellbeing = clamp(state.wellbeing + wbDelta, 5, 100);
 
     // 4. Imprevisto
@@ -920,7 +1094,43 @@
       state.invested -= state.goal.target;
     }
     state.goal.achieved = true;
+    if (!state.achievedGoals.includes(state.goal.name)) {
+      state.achievedGoals.push(state.goal.name);
+    }
     state.wellbeing = clamp(state.wellbeing + 15, 0, 100);
+    renderAll();
+  });
+
+  document.getElementById('btn-set-next-goal').addEventListener('click', () => {
+    if (!state) return;
+    const nextId = document.getElementById('next-goal-select').value;
+    const allGoals = [...state.profile.goals, ...state.profile.extraGoals];
+    const nextGoal = allGoals.find((g) => g.id === nextId);
+    if (!nextGoal) return;
+    state.goal = { ...nextGoal, achieved: false };
+    renderAll();
+  });
+
+  document.getElementById('shop-grid').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-shop-id]');
+    if (!btn || !state || state.finished) return;
+    const item = state.profile.shopItems.find((it) => it.id === btn.dataset.shopId);
+    if (!item || state.cash < item.price) return;
+    if (item.type === 'upgrade' && state.purchasedUpgrades.includes(item.id)) return;
+
+    state.cash -= item.price;
+    state.totals.leisureExtras += item.price;
+    state.wellbeing = clamp(state.wellbeing + (item.wellbeing || 0), 5, 100);
+
+    if (item.type === 'upgrade') {
+      state.purchasedUpgrades.push(item.id);
+      if (item.fixedReduction) {
+        state.fixedExpense = Math.max(20, state.fixedExpense - item.fixedReduction);
+      }
+      if (item.incomeBoost) {
+        state.incomeBoost += item.incomeBoost;
+      }
+    }
     renderAll();
   });
 
@@ -985,8 +1195,8 @@
       jurosPagos: state.totals.interestPaid,
       taxaPoupancaPct: saveRate,
       bemEstarFinal: state.wellbeing,
-      objetivo: state.goal.name,
-      objetivoConquistado: state.goal.achieved ? 'Sim' : 'Não'
+      objetivo: state.achievedGoals.length > 0 ? state.achievedGoals.join(', ') : state.goal.name,
+      objetivoConquistado: state.achievedGoals.length > 0 || state.goal.achieved ? 'Sim' : 'Não'
     };
 
     submitStatusEl.hidden = false;
