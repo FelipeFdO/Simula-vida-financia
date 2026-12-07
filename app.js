@@ -160,7 +160,7 @@
   };
 
   // Cole aqui a URL do seu Google Apps Script se quiser deixar fixo para todos os alunos:
-  const DEFAULT_GOOGLE_SCRIPT_URL = '';
+  const DEFAULT_GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwPp_tsqA4FjTmxFu-35SBwbT410A5KVxkU2t-5wAVlXhcPnn7iE6HLxeY6MtZKKZtxKA/exec';
   const SHEET_STORAGE_KEY = 'simulador_financeiro_sheet_url';
 
   // Estado global da simulação
