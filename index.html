@@ -335,6 +335,10 @@
               <p id="preview-warning" class="preview-warning" hidden></p>
             </div>
 
+            <div id="inline-month-indicator" class="inline-month-indicator">
+              📅 Mês atual: <strong id="inline-month-text">Ano 1 • Jan (1 de 24)</strong>
+            </div>
+
             <button type="submit" id="btn-next-month" class="btn btn-primary btn-lg btn-block">
               Avançar 1 Mês →
             </button>
@@ -474,6 +478,8 @@
       </form>
     </div>
   </dialog>
+
+  <div id="month-toast" class="month-toast" role="status" aria-live="polite" hidden></div>
 
   <script src="app.js"></script>
 </body>

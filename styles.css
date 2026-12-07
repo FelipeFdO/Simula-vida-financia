@@ -991,6 +991,38 @@ dialog::backdrop {
   min-height: 150px;
 }
 
+/* Indicador de mês acima do botão + Toast de mudança de mês */
+.inline-month-indicator {
+  text-align: center;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.92rem;
+}
+
+.month-toast {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+  z-index: 50;
+  max-width: min(92vw, 460px);
+  text-align: center;
+}
+
+.month-toast[hidden] {
+  display: none;
+}
+
 /* Envio para Planilha do Professor */
 .teacher-submit-box {
   background: #f8fafc;

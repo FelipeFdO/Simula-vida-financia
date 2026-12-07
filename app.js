@@ -667,15 +667,18 @@
     }
 
     const nextBtn = document.getElementById('btn-next-month');
+    const inlineMonthText = document.getElementById('inline-month-text');
     if (state.finished) {
       nextBtn.disabled = true;
       nextBtn.textContent = 'Simulação Concluída';
+      if (inlineMonthText) inlineMonthText.textContent = `Concluído (${state.totalMonths} meses)`;
     } else {
       nextBtn.disabled = false;
       nextBtn.textContent =
         state.currentMonth === state.totalMonths
           ? 'Finalizar Último Mês 🏁'
           : 'Avançar 1 Mês →';
+      if (inlineMonthText) inlineMonthText.textContent = `${getMonthLabel(m)} (${m} de ${state.totalMonths})`;
     }
   }
 
@@ -987,6 +990,18 @@
     summaryDialog.showModal();
   }
 
+  let toastTimer = null;
+  function showMonthToast(message) {
+    const toast = document.getElementById('month-toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.hidden = true;
+    }, 2400);
+  }
+
   async function processMonth() {
     if (!state || state.finished) return;
 
@@ -1080,6 +1095,7 @@
     } else {
       state.currentMonth += 1;
       renderAll();
+      showMonthToast(`📅 Avançou para ${getMonthLabel(state.currentMonth)} (${state.currentMonth}/${state.totalMonths}) • Saldo: ${fmt(state.cash)}`);
     }
   }
 
